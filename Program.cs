@@ -8,7 +8,7 @@ int balance = 1000;
 // Generátor náhodných čísel
 Random random = new Random();
 
-// Pole červených čísel
+// Pole červených čísel rulety
 int[] redNumbers = { 1, 3, 5, 7, 9, 12, 14, 16, 18,
                      19, 21, 23, 25, 27, 30, 32, 34, 36 };
 
@@ -46,7 +46,11 @@ void MainMenu()
 
         Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine(" 2 - Blackjack (připravujeme)");
-        Console.WriteLine(" 3 - Výherní automat (připravujeme)");
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine(" 3 - Výherní automat");
+
+        Console.ForegroundColor = ConsoleColor.DarkGray;
         Console.WriteLine(" 4 - Kostky (připravujeme)");
         Console.WriteLine(" 5 - Mince (připravujeme)");
         Console.WriteLine(" 6 - Historie her (připravujeme)");
@@ -68,6 +72,21 @@ void MainMenu()
                 if (balance > 0)
                 {
                     Roulette();
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Nemáš dostatek kreditů.");
+                    Console.ResetColor();
+
+                    WaitForEnter();
+                }
+                break;
+
+            case 3:
+                if (balance > 0)
+                {
+                    SlotMachine();
                 }
                 else
                 {
@@ -387,6 +406,193 @@ void Roulette()
             Console.WriteLine($"       VÝHRA +{bet} kreditů!");
             Console.WriteLine("**************************************");
         }
+        else
+        {
+            balance -= bet;
+
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("**************************************");
+            Console.WriteLine($"       PROHRA -{bet} kreditů!");
+            Console.WriteLine("**************************************");
+        }
+
+        Console.ResetColor();
+        Console.WriteLine();
+
+        // Zobrazení nového zůstatku
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine($"Nový zůstatek: {balance} kreditů");
+        Console.ResetColor();
+
+        Console.WriteLine();
+
+        // Kontrola zbývajícího kapitálu
+        if (balance == 0)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Nemáš žádné další kredity.");
+            Console.ResetColor();
+
+            WaitForEnter();
+            break;
+        }
+
+        // Opakování hry nebo návrat do menu
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.Write("Chceš hrát znovu? (a/n): ");
+        Console.ResetColor();
+
+        again = (Console.ReadLine() ?? "n").Trim().ToLower();
+
+        // Kontrola odpovědi
+        while (again != "a" && again != "n")
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Neplatná odpověď!");
+            Console.ResetColor();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Zadej a nebo n: ");
+            Console.ResetColor();
+
+            again = (Console.ReadLine() ?? "n").Trim().ToLower();
+        }
+    }
+}
+
+// ======================================
+// VÝHERNÍ AUTOMAT
+// ======================================
+
+void SlotMachine()
+{
+    // Pole dostupných symbolů
+    string[] symbols = { "7", "A", "B", "C" };
+
+    string again = "a";
+
+    // Hlavní cyklus výherního automatu
+    while (again == "a" && balance > 0)
+    {
+        Console.Clear();
+
+        ShowHeader();
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("========== VÝHERNÍ AUTOMAT ==========");
+        Console.ResetColor();
+
+        Console.WriteLine();
+
+        // Zobrazení pravidel hry
+        Console.WriteLine("3 stejné symboly - trojnásobek sázky");
+        Console.WriteLine("2 stejné symboly - vrácení sázky");
+        Console.WriteLine("3 rozdílné symboly - prohra");
+
+        Console.WriteLine();
+
+        // Zadání a kontrola výše sázky
+        int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        Console.WriteLine();
+
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("Automat se roztáčí...");
+        Console.ResetColor();
+
+        Console.WriteLine();
+
+        // Proměnné pro jednotlivé válce
+        string first = "";
+        string second = "";
+        string third = "";
+
+        // Rezervování prostoru pro animaci
+        Console.WriteLine();
+        Console.WriteLine();
+        Console.WriteLine();
+
+        int animationTop = Console.CursorTop - 3;
+
+        // Animace výherního automatu
+        for (int i = 0; i < 20; i++)
+        {
+            // Náhodný výběr tří symbolů
+            first = symbols[random.Next(symbols.Length)];
+            second = symbols[random.Next(symbols.Length)];
+            third = symbols[random.Next(symbols.Length)];
+
+            // Překreslení automatu na stejném místě
+            Console.SetCursorPosition(0, animationTop);
+
+            // Horní zlatý rámeček
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("     ╔═════╦═════╦═════╗");
+
+            // První symbol
+            Console.Write("     ║");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"  {first}  ");
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write("║");
+
+            // Druhý symbol
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"  {second}  ");
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write("║");
+
+            // Třetí symbol
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write($"  {third}  ");
+
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("║");
+
+            // Dolní zlatý rámeček
+            Console.WriteLine("     ╚═════╩═════╩═════╝");
+            Console.ResetColor();
+
+            // Postupné zpomalování animace
+            Thread.Sleep(60 + i * 8);
+        }
+
+        Console.WriteLine();
+
+        // Zobrazení výsledku
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("============== VÝSLEDEK ==============");
+        Console.ResetColor();
+
+        Console.WriteLine();
+
+        // Tři stejné symboly - výhra
+        if (first == second && second == third)
+        {
+            int win = bet * 3;
+            balance += win;
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("**************************************");
+            Console.WriteLine("         TŘI STEJNÉ SYMBOLY!");
+            Console.WriteLine($"       VÝHRA +{win} kreditů!");
+            Console.WriteLine("**************************************");
+        }
+
+        // Dva stejné symboly - vrácení sázky
+        else if (first == second || first == third
+                 || second == third)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("**************************************");
+            Console.WriteLine("         DVA STEJNÉ SYMBOLY!");
+            Console.WriteLine("          Sázka se vrací.");
+            Console.WriteLine("**************************************");
+        }
+
+        // Tři rozdílné symboly - prohra
         else
         {
             balance -= bet;
