@@ -1,0 +1,15 @@
+C:\Users\PC\Documents\programovani\Virtual-Casino\bin\Debug\net10.0\Virtual-Casino.exe
+C:\Users\PC\Documents\programovani\Virtual-Casino\bin\Debug\net10.0\Virtual-Casino.deps.json
+C:\Users\PC\Documents\programovani\Virtual-Casino\bin\Debug\net10.0\Virtual-Casino.runtimeconfig.json
+C:\Users\PC\Documents\programovani\Virtual-Casino\bin\Debug\net10.0\Virtual-Casino.dll
+C:\Users\PC\Documents\programovani\Virtual-Casino\bin\Debug\net10.0\Virtual-Casino.pdb
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.AssemblyInfoInputs.cache
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.AssemblyInfo.cs
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.csproj.CoreCompileInputs.cache
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.sourcelink.json
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.dll
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\refint\Virtual-Casino.dll
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.pdb
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\Virtual-Casino.genruntimeconfig.cache
+C:\Users\PC\Documents\programovani\Virtual-Casino\obj\Debug\net10.0\ref\Virtual-Casino.dll
