@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Virtual-Casino")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+48366e690f42b500ea7aeaf4a8f85cbae8c47126")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb25256bb52c81cd1b7da002d60a2309a265d59e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Virtual-Casino")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Virtual-Casino")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
