@@ -21,6 +21,11 @@ int[] wheel = { 0, 32, 15, 19, 4, 21, 2, 25, 17,
 string[] history = new string[100];
 int historyCount = 0;
 
+// Statistiky hráče
+int wins = 0;
+int losses = 0;
+int draws = 0;
+
 MainMenu();
 
 // ======================================
@@ -49,9 +54,9 @@ void MainMenu()
         Console.WriteLine(" 4 - Kostky");
         Console.WriteLine(" 5 - Mince");
         Console.WriteLine(" 6 - Historie her");
+        Console.WriteLine(" 7 - Statistiky");
 
         Console.ForegroundColor = ConsoleColor.DarkGray;
-        Console.WriteLine(" 7 - Statistiky (připravujeme)");
         Console.WriteLine(" 8 - Nová simulace (připravujeme)");
 
         Console.ForegroundColor = ConsoleColor.Red;
@@ -136,6 +141,10 @@ void MainMenu()
 
             case 6:
                 ShowHistory();
+                break;
+
+            case 7:
+                ShowStatistics();
                 break;
 
             case 0:
@@ -1286,6 +1295,20 @@ void DrawOpenChests(int[] chests)
 
 void SaveHistory(string game, int bet, int change)
 {
+    // Počítání výher, proher a vrácených sázek
+    if (change > 0)
+    {
+        wins++;
+    }
+    else if (change < 0)
+    {
+        losses++;
+    }
+    else
+    {
+        draws++;
+    }
+
     // Kontrola volného místa v poli
     if (historyCount < history.Length)
     {
@@ -1328,6 +1351,40 @@ void ShowHistory()
     Console.WriteLine();
 
     Console.WriteLine($"Počet záznamů: {historyCount}");
+
+    WaitForEnter();
+}
+
+// ======================================
+// STATISTIKY HRÁČE
+// ======================================
+
+void ShowStatistics()
+{
+    Console.Clear();
+    ShowHeader();
+
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("============== STATISTIKY ==============");
+    Console.ResetColor();
+
+    Console.WriteLine();
+
+    // Výpočet celkového počtu odehraných kol
+    int totalGames = wins + losses + draws;
+
+    Console.WriteLine($"Odehraná kola: {totalGames}");
+
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine($"Výhry: {wins}");
+
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine($"Prohry: {losses}");
+
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine($"Vrácené sázky: {draws}");
+
+    Console.ResetColor();
 
     WaitForEnter();
 }
