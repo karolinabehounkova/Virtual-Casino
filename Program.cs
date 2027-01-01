@@ -55,9 +55,7 @@ void MainMenu()
         Console.WriteLine(" 5 - Mince");
         Console.WriteLine(" 6 - Historie her");
         Console.WriteLine(" 7 - Statistiky");
-
-        Console.ForegroundColor = ConsoleColor.DarkGray;
-        Console.WriteLine(" 8 - Nová simulace (připravujeme)");
+        Console.WriteLine(" 8 - Nová simulace");
 
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(" 0 - Ukončit program");
@@ -145,6 +143,10 @@ void MainMenu()
 
             case 7:
                 ShowStatistics();
+                break;
+
+            case 8:
+                NewSimulation();
                 break;
 
             case 0:
@@ -1383,6 +1385,67 @@ void ShowStatistics()
 
     Console.ForegroundColor = ConsoleColor.Yellow;
     Console.WriteLine($"Vrácené sázky: {draws}");
+
+    Console.ResetColor();
+
+    WaitForEnter();
+}
+
+// ======================================
+// NOVÁ SIMULACE
+// ======================================
+
+void NewSimulation()
+{
+    Console.Clear();
+    ShowHeader();
+
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("=========== NOVÁ SIMULACE ===========");
+    Console.ResetColor();
+
+    Console.WriteLine();
+    Console.WriteLine("Historie a statistiky budou vymazány.");
+    Console.WriteLine();
+
+    Console.Write("Chceš začít znovu? (a/n): ");
+
+    string answer = (Console.ReadLine() ?? "n").Trim().ToLower();
+
+    // Kontrola odpovědi
+    while (answer != "a" && answer != "n")
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Neplatná odpověď!");
+        Console.ResetColor();
+
+        Console.Write("Zadej a nebo n: ");
+        answer = (Console.ReadLine() ?? "n").Trim().ToLower();
+    }
+
+    if (answer == "a")
+    {
+        // Obnovení počátečního kapitálu
+        balance = 1000;
+
+        // Vymazání historie
+        Array.Clear(history);
+        historyCount = 0;
+
+        // Vynulování statistik
+        wins = 0;
+        losses = 0;
+        draws = 0;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Nová simulace byla zahájena!");
+        Console.WriteLine($"Tvůj zůstatek: {balance} kreditů");
+    }
+    else
+    {
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine("Nová simulace byla zrušena.");
+    }
 
     Console.ResetColor();
 
