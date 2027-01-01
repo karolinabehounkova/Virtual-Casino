@@ -17,6 +17,10 @@ int[] wheel = { 0, 32, 15, 19, 4, 21, 2, 25, 17,
                 10, 5, 24, 16, 33, 1, 20, 14, 31,
                 9, 22, 18, 29, 7, 28, 12, 35, 3, 26 };
 
+// Historie odehraných her
+string[] history = new string[100];
+int historyCount = 0;
+
 MainMenu();
 
 // ======================================
@@ -44,9 +48,9 @@ void MainMenu()
         Console.WriteLine(" 3 - Výherní automat");
         Console.WriteLine(" 4 - Kostky");
         Console.WriteLine(" 5 - Mince");
+        Console.WriteLine(" 6 - Historie her");
 
         Console.ForegroundColor = ConsoleColor.DarkGray;
-        Console.WriteLine(" 6 - Historie her (připravujeme)");
         Console.WriteLine(" 7 - Statistiky (připravujeme)");
         Console.WriteLine(" 8 - Nová simulace (připravujeme)");
 
@@ -128,6 +132,10 @@ void MainMenu()
                     Console.ResetColor();
                     WaitForEnter();
                 }
+                break;
+
+            case 6:
+                ShowHistory();
                 break;
 
             case 0:
@@ -236,6 +244,9 @@ void Roulette()
         Console.WriteLine();
 
         int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        // Uložení kapitálu před hrou
+        int oldBalance = balance;
 
         Console.WriteLine();
 
@@ -424,6 +435,9 @@ void Roulette()
         Console.WriteLine($"Nový zůstatek: {balance} kreditů");
         Console.ResetColor();
 
+        // Uložení výsledku do historie
+        SaveHistory("Ruleta", bet, balance - oldBalance);
+
         Console.WriteLine();
 
         if (balance == 0)
@@ -485,6 +499,9 @@ void SlotMachine()
         Console.WriteLine();
 
         int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        // Uložení kapitálu před hrou
+        int oldBalance = balance;
 
         Console.WriteLine();
 
@@ -591,6 +608,9 @@ void SlotMachine()
         Console.WriteLine($"Nový zůstatek: {balance} kreditů");
         Console.ResetColor();
 
+        // Uložení výsledku do historie
+        SaveHistory("Výherní automat", bet, balance - oldBalance);
+
         Console.WriteLine();
 
         if (balance == 0)
@@ -650,6 +670,9 @@ void Dice()
         Console.WriteLine();
 
         int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        // Uložení kapitálu před hrou
+        int oldBalance = balance;
 
         Console.WriteLine();
 
@@ -729,6 +752,9 @@ void Dice()
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"Nový zůstatek: {balance} kreditů");
         Console.ResetColor();
+
+        // Uložení výsledku do historie
+        SaveHistory("Kostky", bet, balance - oldBalance);
 
         Console.WriteLine();
 
@@ -821,6 +847,9 @@ void CoinFlip()
         Console.WriteLine();
 
         int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        // Uložení kapitálu před hrou
+        int oldBalance = balance;
 
         Console.WriteLine();
 
@@ -928,6 +957,9 @@ void CoinFlip()
         Console.WriteLine($"Nový zůstatek: {balance} kreditů");
         Console.ResetColor();
 
+        // Uložení výsledku do historie
+        SaveHistory("Mince", bet, balance - oldBalance);
+
         Console.WriteLine();
 
         if (balance == 0)
@@ -1018,6 +1050,9 @@ void TreasureChests()
         Console.WriteLine();
 
         int bet = ReadInt("Zadej výši sázky: ", 1, balance);
+
+        // Uložení kapitálu před hrou
+        int oldBalance = balance;
 
         Console.WriteLine();
 
@@ -1121,6 +1156,9 @@ void TreasureChests()
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"Nový zůstatek: {balance} kreditů");
         Console.ResetColor();
+
+        // Uložení výsledku do historie
+        SaveHistory("Tajemné truhly", bet, balance - oldBalance);
 
         Console.WriteLine();
 
@@ -1240,4 +1278,56 @@ void DrawOpenChests(int[] chests)
 
     Console.ResetColor();
     Console.WriteLine();
+}
+
+// ======================================
+// ULOŽENÍ VÝSLEDKU DO HISTORIE
+// ======================================
+
+void SaveHistory(string game, int bet, int change)
+{
+    // Kontrola volného místa v poli
+    if (historyCount < history.Length)
+    {
+        history[historyCount] =
+            $"{game} | Sázka: {bet} | Změna: {change} | Zůstatek: {balance}";
+
+        historyCount++;
+    }
+}
+
+// ======================================
+// ZOBRAZENÍ HISTORIE HER
+// ======================================
+
+void ShowHistory()
+{
+    Console.Clear();
+    ShowHeader();
+
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("============ HISTORIE HER ============");
+    Console.ResetColor();
+
+    Console.WriteLine();
+
+    // Kontrola prázdné historie
+    if (historyCount == 0)
+    {
+        Console.WriteLine("Zatím nebyla odehrána žádná hra.");
+    }
+    else
+    {
+        // Výpis uložených výsledků
+        for (int i = 0; i < historyCount; i++)
+        {
+            Console.WriteLine($"{i + 1}. {history[i]}");
+        }
+    }
+
+    Console.WriteLine();
+
+    Console.WriteLine($"Počet záznamů: {historyCount}");
+
+    WaitForEnter();
 }
